@@ -1,0 +1,25 @@
+# 로컬 개발용 PostgreSQL. 운영 DB 설정이 아니다.
+# 실행: docker compose up -d / 중지: docker compose down / 데이터까지 초기화: docker compose down -v
+# 포트는 127.0.0.1 에만 열어 같은 네트워크의 다른 기기에서 접속하지 못하게 한다.
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: carebook-db
+    environment:
+      POSTGRES_USER: carebook
+      POSTGRES_PASSWORD: carebook_local_dev
+      POSTGRES_DB: carebook
+      TZ: Asia/Seoul
+      PGTZ: Asia/Seoul
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U carebook -d carebook"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  db-data:

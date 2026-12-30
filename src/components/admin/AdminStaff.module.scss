@@ -1,0 +1,45 @@
+@use "@/styles/variables" as *;
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: $space-5;
+  align-items: start;
+
+  @media (max-width: 1100px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.me {
+  margin-left: 6px;
+  color: $ink-muted;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.meNote {
+  font-size: 13px;
+}
+
+.cred {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: $space-2 $space-3;
+  margin: 0;
+  padding: $space-3 $space-4;
+  border-radius: $radius-md;
+  background: $surface-sunken;
+  font-size: 16px;
+}
+
+.cred dt {
+  color: $ink-muted;
+}
+
+.cred dd {
+  margin: 0;
+  font-family: ui-monospace, monospace;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}

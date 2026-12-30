@@ -4,8 +4,8 @@
 import { addDays, isoWeekdayOf, seoulDateKey, seoulWallToIso, type DateKey } from "../date";
 import { BOOKING_WINDOW_DAYS, MIN_LEAD_MINUTES } from "../mock/config";
 import { DOCTORS } from "../mock/data";
-import { buildDaySlots, isClinicDay, isClosureDay, parseSlotId } from "../mock/schedule";
-import { ensureSeeded, isTakenByOthers, store } from "../mock/store";
+import { buildDaySlots, closureCovers, isClinicDay, isClosureDay, parseSlotId } from "../mock/schedule";
+import { ensureSeeded, store } from "../mock/store";
 import { latency } from "./delay";
 import { ACTIVE_RESERVATION_STATUSES, fail, ok } from "../types";
 import type { ApiResult, BookableDay, DaySlots, SlotState, SlotView } from "../types";
@@ -25,19 +25,22 @@ export function slotState(
 ): SlotState {
   // 진료 시간이 이미 지났거나 리드타임 안이면 "불가"
   if (new Date(raw.startAt).getTime() < now.getTime() + MIN_LEAD_MINUTES * 60_000) return "closed";
-  if (isOccupied(raw.id) || isTakenByOthers(raw.doctorId, raw.date, raw.time)) return "taken";
+  if (isOccupied(raw.id)) return "taken";
+  // 오전·오후만 휴진인 날의 해당 시간은 발행하지 않는 것과 같이 "불가" 로 막는다.
+  if (closureCovers(raw.doctorId, raw.date, raw.time)) return "closed";
   return "open";
 }
 
 /** 오늘부터 2주. 진료 요일이 아니거나 휴진이면 closed (DateStrip "휴진") */
 export async function getBookableDays(doctorId: string): Promise<BookableDay[]> {
   await latency(150);
+  ensureSeeded();
   const doctor = DOCTORS.find((d) => d.id === doctorId);
   const today = seoulDateKey(new Date());
   const now = new Date();
   return Array.from({ length: BOOKING_WINDOW_DAYS }, (_, i): BookableDay => {
     const date = addDays(today, i);
-    const off = !doctor || !isClinicDay(doctor, date) || isClosureDay(doctor.id, date, today);
+    const off = !doctor || !doctor.isActive || !isClinicDay(doctor, date) || isClosureDay(doctor.id, date);
     if (off) return { date, closed: true, closedLabel: "휴진" };
     // 오늘 진료 시간이 모두 지났으면 선택할 수 없다 ("마감")
     const over =
@@ -51,16 +54,18 @@ export async function getDaySlots(doctorId: string, date: DateKey): Promise<DayS
   ensureSeeded();
   const doctor = DOCTORS.find((d) => d.id === doctorId);
   const now = new Date();
-  const today = seoulDateKey(now);
-  if (!doctor || !isClinicDay(doctor, date) || isClosureDay(doctor.id, date, today)) {
+  if (!doctor || !doctor.isActive || !isClinicDay(doctor, date) || isClosureDay(doctor.id, date)) {
     return { date, closed: true, slotMinutes: doctor?.slotMinutes ?? 30, lunch: null, slots: [] };
   }
-  const slots: SlotView[] = buildDaySlots(doctor, date).map((raw) => ({
-    id: raw.id,
-    time: raw.time,
-    startAt: raw.startAt,
-    status: slotState(raw, now),
-  }));
+  // 오전·오후 부분 휴진에 걸리는 시간은 목록에서 뺀다 (환자에게는 발행되지 않은 칸).
+  const slots: SlotView[] = buildDaySlots(doctor, date)
+    .filter((raw) => !closureCovers(doctor.id, date, raw.time))
+    .map((raw) => ({
+      id: raw.id,
+      time: raw.time,
+      startAt: raw.startAt,
+      status: slotState(raw, now),
+    }));
   const hour = doctor.weeklyHours.find((h) => h.weekday === isoWeekdayOf(date));
   return {
     date,

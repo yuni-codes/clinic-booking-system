@@ -1,0 +1,89 @@
+@use "@/styles/variables" as *;
+
+.card {
+  border: 1px solid $line;
+  border-radius: $radius-lg;
+  background: $surface-raised;
+  box-shadow: $shadow-card;
+}
+
+.rows {
+  padding: $space-2 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 44px 60px 1fr;
+  gap: $space-3;
+  align-items: center;
+  padding: $space-2 $space-5;
+
+  @include mobile-narrow {
+    grid-template-columns: 1fr auto;
+    row-gap: $space-2;
+    padding: $space-3 $space-4;
+  }
+}
+
+.row + .row {
+  border-top: 1px solid $line;
+}
+
+.day {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.times {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-2;
+  color: $ink-muted;
+  font-size: 14px;
+
+  @include mobile-narrow {
+    grid-column: 1 / -1;
+    gap: 6px;
+  }
+}
+
+.time.time {
+  width: 88px;
+  height: 40px;
+  padding-inline: 4px;
+  font-size: 15px;
+  text-align: center;
+
+  @include mobile-narrow {
+    width: 64px;
+    padding-inline: 2px;
+  }
+}
+
+.lunch {
+  margin-left: $space-3;
+
+  @include mobile-narrow {
+    margin-left: 4px;
+  }
+}
+
+.off {
+  color: $ink-subtle;
+  font-size: 14px;
+}
+
+.foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: $space-3;
+  padding: $space-3 $space-5;
+  border-top: 1px solid $line;
+  font-size: 14px;
+
+  @include mobile-narrow {
+    padding: $space-3 $space-4;
+  }
+}

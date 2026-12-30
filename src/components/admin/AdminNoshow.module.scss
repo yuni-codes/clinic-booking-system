@@ -1,0 +1,118 @@
+@use "@/styles/variables" as *;
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+  align-items: flex-end;
+}
+
+.filter {
+  width: 200px;
+
+  @include mobile-narrow {
+    flex: 1;
+    min-width: 150px;
+  }
+}
+
+.asOf {
+  padding-bottom: 10px;
+  color: $ink-muted;
+  font-size: 14px;
+}
+
+// .table .sub(회색)보다 우선하도록 명시도를 높인다
+.late.late {
+  white-space: nowrap;
+  color: $warning;
+  font-weight: 600;
+}
+
+.desktopOnly {
+  @include admin-cards {
+    display: none;
+  }
+}
+
+.mobileOnly {
+  display: none;
+
+  @include admin-cards {
+    display: block;
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  padding: $space-3 $space-4;
+  border: 1px solid $line;
+  border-radius: $radius-lg;
+  background: $surface-raised;
+  box-shadow: $shadow-card;
+}
+
+.itemOn {
+  border-color: $selected-border;
+  background: $primary-soft;
+}
+
+.itemTop {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2 $space-3;
+  align-items: center;
+}
+
+.itemTime {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.itemWho {
+  font-size: 15px;
+}
+
+.itemSub {
+  color: $ink-muted;
+  font-size: 13px;
+}
+
+.itemActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-2;
+  margin-top: $space-2;
+}
+
+// 표 안 이전 노쇼 배지 (환자 칸, 번호 아래)
+.prior {
+  display: block;
+  margin-top: $space-1;
+}
+
+// 동작 칸: 버튼 두 개를 위아래로 쌓아 열 폭을 줄인다 (769~1000px 에서 열 겹침 방지)
+.actStack.actStack {
+  white-space: normal;
+}
+
+.actStack > * {
+  display: flex;
+  width: 100%;
+}
+
+.actStack > * + * {
+  margin-top: $space-2;
+  margin-left: 0 !important;
+}

@@ -1,0 +1,172 @@
+@use "@/styles/variables" as *;
+
+.period {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.periodLabel {
+  font-size: $admin-control-size;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.periodRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+  align-items: center;
+}
+
+.date {
+  width: 150px;
+}
+
+// 기간 세그먼트(안쪽 여백 4px*2 포함)를 다른 칸과 같은 44px 로 맞춘다
+.periodRow > :first-child button {
+  height: calc(#{$control-md} - 8px);
+  font-size: $admin-control-size;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+  align-items: flex-end;
+
+  // 모바일: 기간 · 진료과 · 의사 · 상태를 2열로 놓는다 (라벨은 화면에서 숨기고 스크린리더용으로만 둔다).
+  // 가로로 미는 줄은 마지막 칸이 잘려 보이고 마우스 휠에 반응해서 쓰지 않는다.
+  @include mobile {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-2;
+    width: 100%;
+  }
+}
+
+.sel {
+  @include mobile {
+    width: auto !important;
+    min-width: 0;
+  }
+}
+
+.sel label {
+  @include mobile {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+
+// 모바일 필터 칸: 높이는 다른 필터 칸과 같은 control-md(44px, 최소 터치 크기), 모양만 알약.
+.selMobile :global(.mantine-Input-input) {
+  @include mobile {
+    border-radius: $radius-pill;
+  }
+}
+
+.q {
+  flex: 1;
+  min-width: 260px;
+
+  @include mobile {
+    min-width: 0;
+  }
+}
+
+.desktopOnly {
+  @include admin-cards {
+    display: none;
+  }
+}
+
+.mobileOnly {
+  display: none;
+
+  @include admin-cards {
+    display: block;
+  }
+}
+
+.selectAll {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  margin-bottom: $space-2;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  gap: 2px $space-3;
+  align-items: start;
+  padding: $space-3 $space-4;
+  border: 1px solid $line;
+  border-radius: $radius-lg;
+  background: $surface-raised;
+  box-shadow: $shadow-card;
+}
+
+.itemOn {
+  border-color: $selected-border;
+  background: $primary-soft;
+}
+
+.item > :first-child {
+  margin-top: 3px;
+}
+
+.itemBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.itemTime {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.itemTime small {
+  margin-left: 6px;
+  color: $ink-muted;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.itemWho {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  color: $ink-muted;
+  font-size: 14px;
+}
+
+.itemWho b {
+  color: $ink;
+  font-weight: 600;
+}
+
+.itemRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}

@@ -1,0 +1,87 @@
+@use "@/styles/variables" as *;
+
+.actions {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  padding: $space-3 $space-4;
+
+  @include mobile {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+
+  @include mobile {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.note {
+  color: $ink-muted;
+  font-size: 13px;
+}
+
+// 데스크톱: 다른 버튼과 같은 줄. 모바일: 화면 하단 고정 노란 버튼
+.primarySlot {
+  @include mobile {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 300;
+    padding: $space-3 $space-4 calc(#{$space-3} + 8px);
+    border-top: 1px solid $line;
+    background: $surface-raised;
+    box-shadow: $shadow-dialog;
+  }
+}
+
+.primarySlot button,
+.primarySlot a {
+  @media (min-width: 769px) {
+    height: $control-md;
+    font-size: 16px;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 440px;
+  gap: $space-5;
+  align-items: start;
+
+  @media (max-width: 1100px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dialogBody {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  color: $ink;
+}
+
+.checkRow {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  color: $ink;
+  font-size: 15px;
+}
+
+.fieldLabel {
+  display: block;
+  margin-bottom: $space-2;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}

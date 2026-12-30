@@ -1,0 +1,532 @@
+@use "@/styles/variables" as *;
+
+// 관리자 화면들이 같이 쓰는 레이아웃 조각. 화면 고유 스타일은 각 컴포넌트의 module 에 둔다.
+
+// --- 페이지 머리 ---
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: $space-4;
+
+  @include mobile {
+    flex-direction: column;
+    align-items: stretch;
+    gap: $space-3;
+  }
+}
+
+.head h1 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 42px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+
+  @include mobile {
+    font-size: 22px;
+    line-height: 30px;
+  }
+}
+
+.head p {
+  margin: 2px 0 0;
+  color: $ink-muted;
+  font-size: 16px;
+
+  @include mobile {
+    font-size: 15px;
+    line-height: 24px;
+  }
+}
+
+.headActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+  align-items: center;
+}
+
+.crumb {
+  display: flex;
+  gap: $space-2;
+  align-items: center;
+  color: $ink-muted;
+  font-size: 14px;
+}
+
+.crumb a:hover {
+  text-decoration: underline;
+}
+
+// --- 카드·패널 ---
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  box-sizing: border-box;
+  padding: $space-5;
+  border: 1px solid $line;
+  border-radius: $radius-lg;
+  background: $surface-raised;
+  box-shadow: $shadow-card;
+
+  @include mobile {
+    padding: $space-4;
+  }
+}
+
+.card h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  margin: 0;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+}
+
+.card h2 small,
+.panelTitle span {
+  font-size: $admin-sub-size;
+  font-weight: 400;
+  color: $ink-muted;
+}
+
+.panelTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  margin: 0 0 $space-3;
+}
+
+.panelTitle h2 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+}
+
+.panelTitle span {
+  font-size: $admin-sub-size;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  min-width: 0;
+}
+
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-4;
+
+  @include mobile-narrow {
+    grid-template-columns: 1fr;
+  }
+}
+
+.muted {
+  color: $ink-muted;
+}
+
+.fine {
+  margin: 0;
+  color: $ink-muted;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  padding: $space-8 $space-4;
+  text-align: center;
+  color: $ink-muted;
+}
+
+// --- 필터 ---
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+
+.frow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+  align-items: flex-end;
+}
+
+.frow > * {
+  min-width: 0;
+}
+
+// 필터 칸 높이·글자 통일: 라벨 15px, 입력·선택 글자 15px, 높이 control-md(44px)
+.filters label {
+  font-size: $admin-control-size;
+  line-height: 24px;
+}
+
+.filters :global(.mantine-Input-input) {
+  height: $control-md;
+  font-size: $admin-control-size;
+}
+
+.fsel {
+  width: 140px;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  color: $ink-muted;
+  font-size: $admin-sub-size;
+}
+
+// --- 일괄 처리 바 ---
+.bulk {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  padding: $space-3 $space-4;
+  border: 1px solid $selected-border;
+  border-radius: $radius-md;
+  background: $primary-soft;
+
+  @include mobile {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 300;
+    flex-direction: column;
+    align-items: stretch;
+    padding: $space-3 $space-4 calc(#{$space-3} + 8px);
+    border-width: 1px 0 0;
+    border-radius: 0;
+    background: $surface-raised;
+    box-shadow: $shadow-dialog;
+  }
+}
+
+.bulk b {
+  font-size: 15px;
+}
+
+.bulkActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+
+  @include mobile {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+// --- 표 ---
+.tableWrap {
+  overflow: hidden;
+  border: 1px solid $line;
+  border-radius: $radius-lg;
+  background: $surface-raised;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: $admin-table-size;
+  line-height: $admin-table-line;
+}
+
+// 열 너비를 <colgroup> 으로 고정하는 표 (예약 관리)
+.fixed {
+  table-layout: fixed;
+}
+
+.fixed td {
+  overflow-wrap: anywhere;
+}
+
+// 열 너비가 고정된 표는 좁은 폭(769~1000px)에서 가변 열이 빠듯하므로 좌우 여백을 줄인다
+.fixed th,
+.fixed td {
+  padding-left: $space-2;
+  padding-right: $space-2;
+}
+
+.fixed th:first-child,
+.fixed td:first-child {
+  padding-left: $space-3;
+}
+
+// 날짜는 한 줄로. 번호는 뒷자리 4개가 잘리면 안 되므로 말줄임 대신 하이픈 위치에서만 줄을 바꾼다.
+.fixed .when span {
+  white-space: nowrap;
+}
+
+.fixed .sub:global(.tabular-nums) {
+  overflow-wrap: normal;
+}
+
+.table th {
+  padding: $space-2 $space-3;
+  background: $surface-sunken;
+  color: $ink-muted;
+  font-size: $admin-table-head-size;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  // 좁은 폭에서 열 제목이 옆 칸으로 넘쳐 겹치지 않게 말줄임
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.table td {
+  padding: $space-3;
+  border-top: 1px solid $line;
+  vertical-align: middle;
+}
+
+.table tr.selected td {
+  background: $primary-soft;
+}
+
+.table tr.off td {
+  color: $ink-muted;
+}
+
+.table tr.clickable {
+  cursor: pointer;
+}
+
+.table tr.clickable:hover td {
+  background: $surface-sunken;
+}
+
+.rowLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.rowLink:focus-visible {
+  @include focus-ring;
+}
+
+.table tr.current td {
+  background: $primary-soft;
+}
+
+.table .when b {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+
+.table .when span,
+.table .sub {
+  display: block;
+  color: $ink-muted;
+  font-size: $admin-sub-size;
+  line-height: $admin-sub-line;
+}
+
+.table .act {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.table .act > * + * {
+  margin-left: $space-2;
+}
+
+// 모바일에서 표를 카드 목록으로 바꾼다 (표는 가로 스크롤 대신 카드).
+@include mobile {
+  .tableWrap.cards {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .cards .table,
+  .cards .table tbody,
+  .cards .table tr,
+  .cards .table td {
+    display: block;
+  }
+
+  .cards .table thead {
+    display: none;
+  }
+
+  .cards .table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+  }
+
+  .cards .table tr {
+    padding: $space-3 $space-4;
+    border: 1px solid $line;
+    border-radius: $radius-lg;
+    background: $surface-raised;
+  }
+
+  .cards .table td {
+    padding: $space-1 0;
+    border: 0;
+  }
+
+  .cards .table tr.selected td,
+  .cards .table tr.current td {
+    background: transparent;
+  }
+
+  .cards .table tr.selected,
+  .cards .table tr.current {
+    border-color: $selected-border;
+    background: $primary-soft;
+  }
+
+  .cards .table td[data-label]::before {
+    content: attr(data-label);
+    display: inline-block;
+    min-width: 88px;
+    margin-right: $space-2;
+    color: $ink-muted;
+    font-size: 13px;
+  }
+
+  .cards .table .act {
+    padding-top: $space-2;
+    text-align: left;
+  }
+}
+
+// --- 문진 작성 여부 (내용은 보이지 않는다) ---
+.intake {
+  font-size: $admin-sub-size;
+  color: $ink-muted;
+}
+
+.intake.ok {
+  color: $success;
+  font-weight: 600;
+}
+
+// --- 정의 목록 (상세 화면) ---
+.dl {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: $space-3 $space-4;
+  align-items: center;
+  margin: 0;
+  font-size: 15px;
+  line-height: 24px;
+
+  @include mobile {
+    grid-template-columns: 92px 1fr;
+  }
+}
+
+.dl dt {
+  color: $ink-muted;
+}
+
+.dl dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-3;
+  margin: 0;
+}
+
+.dl dd .sub {
+  flex-basis: 100%;
+  margin-top: -8px;
+  color: $ink-muted;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.logged {
+  grid-column: 2;
+  margin-top: -8px;
+  color: $warning;
+  font-size: 13px;
+}
+
+// --- 페이지네이션 ---
+.pager {
+  display: flex;
+  justify-content: center;
+  gap: $space-1;
+}
+
+.pager button {
+  min-width: 36px;
+  height: 36px;
+  border: 1px solid transparent;
+  border-radius: $radius-md;
+  background: transparent;
+  color: $ink-muted;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.pager button:hover:not(:disabled) {
+  background: $surface-sunken;
+}
+
+.pager button:disabled {
+  color: $ink-subtle;
+  cursor: not-allowed;
+}
+
+.pager button[aria-current="page"] {
+  border-color: $line-strong;
+  background: $surface-raised;
+  color: $ink;
+  font-weight: 700;
+}
+
+.pager button:focus-visible {
+  @include focus-ring;
+}
+
+// 위험한 보조 버튼(취소 등)은 글자만 danger 색 (채운 danger 는 확인 대화상자 안에서만)
+.dangerLine {
+  color: var(--danger) !important;
+}
+
+.visuallyOnMobile {
+  display: none;
+
+  @include mobile {
+    display: block;
+  }
+}
+
+.hideOnMobile {
+  @include mobile {
+    display: none !important;
+  }
+}
+
+// 하단 고정 바 높이만큼 본문 아래를 비운다
+.padForBar {
+  @include mobile {
+    padding-bottom: 140px;
+  }
+}

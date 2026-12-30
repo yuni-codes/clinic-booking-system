@@ -1,0 +1,186 @@
+@use "@/styles/variables" as *;
+
+.wrap {
+  overflow: hidden;
+  border: 1px solid $line;
+  border-radius: $radius-lg;
+  background: $surface-raised;
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: $admin-table-size;
+  line-height: $admin-table-line;
+}
+
+.caption {
+  position: absolute;
+  left: -9999px;
+}
+
+.table th {
+  padding: $space-2 $space-3;
+  background: $surface-sunken;
+  color: $ink-muted;
+  font-size: $admin-table-head-size;
+  font-weight: 600;
+  text-align: left;
+}
+
+.table td {
+  padding: $space-3;
+  border-top: 1px solid $line;
+  vertical-align: middle;
+}
+
+.colTime {
+  width: 72px;
+}
+
+// 환자 열은 이름·번호가 들어갈 만큼만 두어 진료과 열과의 빈 공간을 줄인다.
+.colWho {
+  width: 160px;
+}
+
+.colIntake {
+  width: 96px;
+}
+
+.colStatus {
+  width: 112px;
+}
+
+.colAct {
+  width: 120px;
+}
+
+.time {
+  font-weight: 700;
+}
+
+.sub {
+  display: block;
+  color: $ink-muted;
+  font-size: $admin-sub-size;
+  line-height: $admin-sub-line;
+  font-variant-numeric: tabular-nums;
+}
+
+.now td {
+  background: $primary-soft;
+}
+
+.intake {
+  color: $ink-muted;
+  font-size: $admin-sub-size;
+}
+
+.ok {
+  color: $success;
+  font-weight: 600;
+}
+
+.act {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.act > * + * {
+  margin-left: $space-2;
+}
+
+.empty {
+  padding: $space-8 $space-4;
+  border: 1px solid $line;
+  border-radius: $radius-lg;
+  background: $surface-raised;
+  color: $ink-muted;
+  text-align: center;
+}
+
+// --- 모바일 카드 목록 ---
+.cards {
+  display: none;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid $line;
+  border-radius: $radius-lg;
+  background: $surface-raised;
+  list-style: none;
+
+  @include mobile {
+    display: flex;
+  }
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  gap: 4px $space-3;
+  align-items: start;
+  padding: $space-3 $space-4;
+}
+
+.card + .card {
+  border-top: 1px solid $line;
+}
+
+.cardTime {
+  padding-top: 2px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.cardWho b,
+.cardWho .cardName {
+  font-size: 15px;
+}
+
+.cardWho span {
+  display: block;
+  color: $ink-muted;
+  font-size: $admin-sub-size;
+}
+
+.cardSide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.card.now {
+  background: $primary-soft;
+}
+
+// --- 줄 전체 클릭 (rowHref) ---
+.clickable {
+  cursor: pointer;
+}
+
+.table tr.clickable:hover td,
+.card.clickable:hover {
+  background: $surface-sunken;
+}
+
+.rowLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.rowLink:focus-visible {
+  @include focus-ring;
+}
+
+.cardName {
+  display: inline;
+  font-weight: 700;
+}

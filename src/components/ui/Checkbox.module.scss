@@ -1,0 +1,24 @@
+.input.input {
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 5px;
+  background-color: var(--surface-raised);
+  cursor: pointer;
+}
+
+.input.input:checked,
+.input.input[data-indeterminate] {
+  border-color: var(--selected-border);
+  background-color: var(--primary);
+}
+
+.input.input:disabled {
+  border-color: var(--line);
+  background-color: var(--surface-sunken);
+  cursor: not-allowed;
+}
+
+.icon {
+  color: var(--on-primary);
+}

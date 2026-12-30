@@ -1,0 +1,223 @@
+@use "@/styles/variables" as *;
+
+.grid {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: $space-5;
+  align-items: start;
+
+  @media (max-width: 1100px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.docs {
+  gap: 0;
+  padding: $space-2;
+}
+
+.docsSearch {
+  padding: $space-3 $space-3 $space-2;
+}
+
+.docList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.groupHead {
+  padding: $space-3 $space-3 $space-1;
+  color: $ink-subtle;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.docItem {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  width: 100%;
+  padding: $space-2 $space-3;
+  border: 0;
+  border-radius: $radius-md;
+  background: transparent;
+  color: $ink;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.docItem:hover {
+  background: $surface-sunken;
+}
+
+.docItem[aria-pressed="true"] {
+  background: $primary-soft;
+}
+
+.docItem:focus-visible {
+  @include focus-ring;
+}
+
+.docItem b {
+  display: block;
+  font-size: 15px;
+}
+
+.docItem small {
+  color: $ink-muted;
+  font-size: 13px;
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-md;
+  background: $surface-sunken;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.docItem[aria-pressed="true"] .avatar {
+  background: $surface-raised;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+  min-width: 0;
+
+  @include mobile {
+    gap: $space-4;
+    padding-bottom: 96px;
+  }
+}
+
+.sub2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-5;
+  align-items: start;
+
+  @media (max-width: 1280px) {
+    grid-template-columns: 1fr;
+  }
+
+  @include mobile {
+    gap: $space-4;
+  }
+}
+
+.h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.h3 span {
+  color: $ink-muted;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.slots span {
+  padding: 4px 8px;
+  border-radius: $radius-sm;
+  background: $surface-sunken;
+  color: $ink;
+  font-size: 13px;
+}
+
+.slots .lunchSlot {
+  background: transparent;
+  color: $ink-subtle;
+  box-shadow: inset 0 0 0 1px $line;
+}
+
+.offList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.offList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-2;
+  padding: $space-2 0;
+  border-top: 1px solid $line;
+  font-size: 15px;
+}
+
+.offList li:first-child {
+  border-top: 0;
+}
+
+.offBadge {
+  flex: none;
+}
+
+.offList li > span:first-child {
+  min-width: 0;
+}
+
+.offList small {
+  display: block;
+  margin-left: 0 !important;
+  color: $ink-muted;
+  font-size: 13px;
+}
+
+.saveBar {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: $space-3 $space-5;
+
+  @include mobile {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 300;
+    flex-direction: column;
+    align-items: stretch;
+    gap: $space-2;
+    padding: $space-3 $space-4 calc(#{$space-3} + 8px);
+    border-width: 1px 0 0;
+    border-radius: 0;
+    box-shadow: $shadow-dialog;
+  }
+}
+
+.saveBar > span {
+  color: $ink-muted;
+  font-size: 14px;
+}
+
+.saveBtns {
+  display: flex;
+  gap: $space-2;
+
+  @include mobile {
+    > * {
+      flex: 1;
+    }
+  }
+}

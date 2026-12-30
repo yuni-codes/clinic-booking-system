@@ -3,3 +3,4 @@ export * from "./catalog";
 export * from "./slots";
 export * from "./reservations";
 export * from "./auth";
+export * from "./admin";

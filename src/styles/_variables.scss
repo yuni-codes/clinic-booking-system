@@ -60,6 +60,18 @@ $border-selected: var(--border-selected); // 1.5px
 
 $font-sans: var(--font-sans);
 
+// --- 관리자 화면 가독성 (시안보다 한 단계 크게. docs/design-deviations.md 참고) ---
+// 관리자 표·필터·배지가 같이 쓴다. 값을 바꾸려면 여기 한 곳만 고친다.
+$admin-table-size: 15px; // 표 본문 (시안 body-sm 14px)
+$admin-table-line: 24px;
+$admin-table-head-size: 14px; // 표 머리 (시안 13px)
+$admin-sub-size: 14px; // 표 안 보조 글자·결과 줄·패널 제목 보조 (시안 13px)
+$admin-sub-line: 20px;
+$admin-control-size: 15px; // 필터 입력·선택 글자와 라벨
+$badge-size: 13px; // 상태 배지 글자 (시안 12px)
+$badge-height: 26px; // 상태 배지 높이 (시안 24px)
+$badge-dot: 7px; // 상태 배지 점 (시안 6px)
+
 // --- 하위 호환 (기존 코드용) ---
 // 주의: primary 노랑은 흰 바탕에서 글자·단독 테두리로 쓰지 않는다 (대비 1.4:1).
 $color-primary: $primary;
@@ -73,6 +85,15 @@ $breakpoint-mobile: 480px;
 
 @mixin mobile {
   @media (max-width: $breakpoint-sm) {
+    @content;
+  }
+}
+
+// 관리자 표 → 카드 목록 전환 폭. 사이드바(248px)가 보이는 769~900px 에서는 표 칸이 너무 좁아 카드로 보여 준다.
+$breakpoint-admin-cards: 56.25em;
+
+@mixin admin-cards {
+  @media (max-width: $breakpoint-admin-cards) {
     @content;
   }
 }

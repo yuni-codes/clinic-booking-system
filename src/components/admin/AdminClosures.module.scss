@@ -1,0 +1,97 @@
+@use "@/styles/variables" as *;
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  gap: $space-5;
+  align-items: start;
+
+  @media (max-width: 1100px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// 모바일에서만 목록 / 새로 등록 전환
+.tabs {
+  display: none;
+
+  @include mobile {
+    display: block;
+  }
+
+  > div {
+    display: flex;
+    width: 100%;
+  }
+
+  button {
+    flex: 1;
+  }
+}
+
+.hiddenMobile {
+  @include mobile {
+    display: none;
+  }
+}
+
+.listPane {
+  min-width: 0;
+}
+
+.fieldLabel {
+  display: flex;
+  gap: $space-2;
+  align-items: center;
+  margin-bottom: $space-2;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.req {
+  color: $danger;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.aff {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  padding: $space-3 $space-4;
+  border: 1px solid $line;
+  border-radius: $radius-md;
+  background: $surface-sunken;
+}
+
+.affHead {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+}
+
+.aff ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aff li {
+  display: grid;
+  grid-template-columns: max-content max-content 1fr;
+  gap: $space-3;
+  align-items: center;
+  padding: 6px 0;
+  border-top: 1px solid $line;
+  font-size: 14px;
+  white-space: nowrap;
+
+  @include mobile-narrow {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+.aff li:first-child {
+  border-top: 0;
+}

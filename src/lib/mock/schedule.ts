@@ -8,7 +8,8 @@ import {
   timeOfMinutes,
   type DateKey,
 } from "../date";
-import { CLOSURE_OFFSETS } from "./data";
+import { CLOSURE_PM_START } from "./config";
+import { store } from "./state";
 import type { Doctor } from "../types";
 
 export interface RawSlot {
@@ -31,12 +32,28 @@ export function parseSlotId(id: string): { doctorId: string; date: DateKey; time
   return { doctorId: m[1], date: m[2], time: `${m[3]}:${m[4]}` };
 }
 
-export function isClosureDay(doctorId: string, date: DateKey, today: DateKey): boolean {
-  return CLOSURE_OFFSETS.some(
+/**
+ * 그 날 그 시간이 휴진(병원 전체 휴진 포함)에 걸리는가. time 을 생략하면 하루 중 어느 부분이든 휴진인지 본다.
+ * 교체 지점: closure 테이블 조회 (ix_closure_doctor_range / ix_closure_hospital_range).
+ */
+export function closureCovers(doctorId: string, date: DateKey, time?: string): boolean {
+  return store.closures.some((c) => {
+    if (!c.isActive || date < c.fromDate || date > c.toDate) return false;
+    if (c.doctorId !== null && c.doctorId !== doctorId) return false;
+    if (c.part === "all" || time === undefined) return true;
+    return c.part === "am" ? time < CLOSURE_PM_START : time >= CLOSURE_PM_START;
+  });
+}
+
+/** 하루 종일 휴진인가 (DateStrip 의 "휴진"). 오전·오후만 휴진이면 false 이고 해당 시간만 막힌다. */
+export function isClosureDay(doctorId: string, date: DateKey): boolean {
+  return store.closures.some(
     (c) =>
-      c.doctorId === doctorId &&
-      date >= addDays(today, c.fromOffset) &&
-      date <= addDays(today, c.toOffset),
+      c.isActive &&
+      c.part === "all" &&
+      date >= c.fromDate &&
+      date <= c.toDate &&
+      (c.doctorId === null || c.doctorId === doctorId),
   );
 }
 
@@ -75,7 +92,7 @@ export function buildDaySlots(doctor: Doctor, date: DateKey): RawSlot[] {
 export function nextClinicDate(doctor: Doctor, today: DateKey, minOffset: number): DateKey {
   for (let i = minOffset; i < minOffset + 14; i++) {
     const d = addDays(today, i);
-    if (isClinicDay(doctor, d) && !isClosureDay(doctor.id, d, today)) return d;
+    if (isClinicDay(doctor, d) && !isClosureDay(doctor.id, d)) return d;
   }
   return addDays(today, minOffset);
 }

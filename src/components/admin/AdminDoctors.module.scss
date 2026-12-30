@@ -1,0 +1,222 @@
+@use "@/styles/variables" as *;
+
+.grid {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: $space-5;
+  align-items: start;
+
+  @media (max-width: 1100px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tabs {
+  display: none;
+
+  @include mobile {
+    display: block;
+  }
+
+  > div {
+    display: flex;
+    width: 100%;
+  }
+
+  button {
+    flex: 1;
+  }
+}
+
+.hiddenMobile {
+  @include mobile {
+    display: none;
+  }
+}
+
+.deptCard {
+  padding: $space-4;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+  min-width: 0;
+}
+
+.dlist {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dlist li {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-2 $space-3;
+  border-radius: $radius-md;
+}
+
+.dlist li.on {
+  background: $primary-soft;
+}
+
+.dlist li.off .dname b {
+  color: $ink-subtle;
+}
+
+.dname {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: $ink;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dname b {
+  font-size: 15px;
+}
+
+.dname span {
+  color: $ink-muted;
+  font-size: 13px;
+}
+
+.dname:focus-visible,
+.ord:focus-visible,
+.rowName:focus-visible {
+  @include focus-ring;
+  border-radius: 6px;
+}
+
+.dctl {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ord {
+  width: 32px;
+  height: 32px;
+  border: 1px solid $line;
+  border-radius: $radius-sm;
+  background: $surface-raised;
+  color: $ink;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ord:disabled {
+  background: $surface-sunken;
+  color: $ink-subtle;
+  cursor: not-allowed;
+}
+
+.dctl > :last-child {
+  margin-left: 4px;
+}
+
+.rowName {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: $ink;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.formCard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-4;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.formHead,
+.formFoot,
+.daysField,
+.span2,
+.full {
+  grid-column: 1 / -1;
+}
+
+.formHead {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+}
+
+.formHead > div:nth-child(2) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+
+.formHead b {
+  font-size: 18px;
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: $radius-lg;
+  background: $surface-sunken;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.daysField {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.daysLabel {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.daysRo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-2;
+  padding: $space-2 $space-3;
+  border-radius: $radius-md;
+  background: $surface-sunken;
+  font-size: 15px;
+}
+
+.formFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: $space-4;
+  border-top: 1px solid $line;
+}
+
+.dialogBody {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}

@@ -92,3 +92,34 @@ export function timeOfMinutes(total: number): string {
   const m = total % 60;
   return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
 }
+
+const dateTimeFormatter = new Intl.DateTimeFormat("en-CA", {
+  timeZone: SEOUL_TZ,
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+
+/** ISO -> `M월 D일 (요일) HH:mm` (병원 현지 시간) */
+export function formatDateTime(iso: string): string {
+  const date = new Date(iso);
+  const p: Record<string, string> = {};
+  for (const part of dateTimeFormatter.formatToParts(date)) p[part.type] = part.value;
+  return `${formatDate(seoulDateKey(date))} ${p.hour}:${p.minute}`;
+}
+
+/** 두 시각의 분 차이 (b - a) */
+export function diffMinutes(aIso: string, bIso: string): number {
+  return Math.round((new Date(bIso).getTime() - new Date(aIso).getTime()) / 60_000);
+}
+
+/** 그 날이 속한 주의 월요일 */
+export function startOfWeek(key: DateKey): DateKey {
+  return addDays(key, -(isoWeekdayOf(key) - 1));
+}
+
+/** 그 달의 마지막 날 */
+export function endOfMonth(key: DateKey): DateKey {
+  const { y, m } = parseKey(key);
+  return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10);
+}

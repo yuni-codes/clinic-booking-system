@@ -1,0 +1,216 @@
+@use "@/styles/variables" as *;
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: $space-5;
+  align-items: start;
+
+  @media (max-width: 1100px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  min-width: 0;
+}
+
+.stepHead {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+}
+
+.stepHead i {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: $ink;
+  color: $surface-raised;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.stepHead h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.searchRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+  align-items: flex-end;
+}
+
+.searchField {
+  flex: 1;
+  min-width: 240px;
+}
+
+.pickList {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.pick {
+  display: grid;
+  gap: $space-3;
+  align-items: center;
+  padding: $space-3 $space-4;
+  border: 1px solid $line-strong;
+  border-radius: $radius-md;
+  background: $surface-raised;
+  color: $ink;
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pickPatient {
+  grid-template-columns: 70px 130px 80px 1fr auto;
+
+  @include mobile {
+    grid-template-columns: 1fr auto;
+    gap: 2px $space-3;
+  }
+}
+
+.pickDoc {
+  grid-template-columns: 160px 1fr auto;
+
+  @include mobile {
+    grid-template-columns: 1fr auto;
+    gap: 2px $space-3;
+  }
+}
+
+.pick:disabled {
+  border-color: $line;
+  background: $surface-sunken;
+  color: $ink-subtle;
+  cursor: not-allowed;
+}
+
+.on {
+  border: $border-selected solid $selected-border;
+  background: $primary-soft;
+}
+
+.pick:focus-visible {
+  @include focus-ring;
+}
+
+.newBox {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  padding: $space-4;
+  border: 1px dashed $line-strong;
+  border-radius: $radius-md;
+}
+
+.newHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+}
+
+.newGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1fr;
+  gap: $space-3;
+  align-items: start;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+// 접수 내용 요약: 데스크톱은 오른쪽 고정 카드, 모바일은 하단 고정 바(요약 한 줄 + 확정 버튼)
+.sum {
+  position: sticky;
+  top: $space-5;
+
+  @include mobile {
+    position: fixed;
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 300;
+    gap: $space-2;
+    padding: $space-3 $space-4 calc(#{$space-3} + 8px);
+    border-width: 1px 0 0;
+    border-radius: 0;
+    box-shadow: $shadow-dialog;
+  }
+}
+
+.sumList {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: $space-2 $space-3;
+  margin: 0;
+  font-size: 15px;
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.sumList dt {
+  color: $ink-muted;
+}
+
+.sumList dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.none {
+  color: $ink-subtle;
+  font-weight: 500 !important;
+}
+
+.sum h2 {
+  @include mobile {
+    display: none;
+  }
+}
+
+.barLine {
+  display: none;
+  margin: 0;
+  overflow: hidden;
+  color: $ink-muted;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  @include mobile {
+    display: block;
+  }
+}
+
+.sumFine {
+  @include mobile {
+    display: none;
+  }
+}
+
+.doneLinks {
+  display: flex;
+  gap: $space-2;
+  margin-top: $space-2;
+}

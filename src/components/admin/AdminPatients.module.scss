@@ -1,0 +1,127 @@
+@use "@/styles/variables" as *;
+
+.grid {
+  display: grid;
+  grid-template-columns: 520px minmax(0, 1fr);
+  gap: $space-5;
+  align-items: start;
+
+  @media (max-width: 1280px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sform {
+  display: grid;
+  grid-template-columns: 1fr 140px auto;
+  gap: $space-3;
+  align-items: end;
+
+  @include mobile-narrow {
+    grid-template-columns: 1fr 1fr;
+
+    > button {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+.res {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.resRow {
+  display: grid;
+  grid-template-columns: 70px 72px 130px 1fr auto;
+  gap: $space-3;
+  align-items: center;
+  padding: $space-3 $space-4;
+  border: 1px solid $line-strong;
+  border-radius: $radius-md;
+  background: $surface-raised;
+  color: $ink;
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+
+  @include mobile-narrow {
+    grid-template-columns: 1fr auto;
+    gap: 2px $space-3;
+  }
+}
+
+.on {
+  border: $border-selected solid $selected-border;
+  background: $primary-soft;
+}
+
+.resRow:focus-visible {
+  @include focus-ring;
+}
+
+.ptHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+}
+
+.ptHead b {
+  font-size: 22px;
+}
+
+.phone {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-3;
+  font-size: 16px;
+}
+
+.h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: $space-3;
+  margin: 0 0 $space-2;
+  font-size: 16px;
+}
+
+.h3 span {
+  color: $ink-muted;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.hist {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid $line;
+  border-radius: $radius-md;
+  list-style: none;
+}
+
+.hist li + li {
+  border-top: 1px solid $line;
+}
+
+.hist a {
+  display: grid;
+  grid-template-columns: 190px 1fr auto;
+  gap: $space-3;
+  align-items: center;
+  padding: $space-2 $space-4;
+  font-size: 14px;
+
+  @include mobile-narrow {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+.hist a:hover {
+  background: $surface-sunken;
+}

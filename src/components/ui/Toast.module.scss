@@ -1,0 +1,33 @@
+@use "@/styles/variables" as *;
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 32px;
+  z-index: 500;
+  max-width: min(560px, calc(100vw - 32px));
+  transform: translateX(-50%);
+  padding: $space-3 $space-5;
+  border-radius: $radius-pill;
+  background: $ink;
+  color: $surface-raised;
+  font-size: 15px;
+  line-height: 22px;
+  text-align: center;
+  box-shadow: $shadow-dialog;
+
+  @include mobile {
+    left: 16px;
+    right: 16px;
+    max-width: none;
+    transform: none;
+    border-radius: $radius-md;
+    font-size: 14px;
+  }
+}
+
+.raised {
+  @include mobile {
+    bottom: 120px;
+  }
+}

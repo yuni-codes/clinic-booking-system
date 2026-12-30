@@ -1,0 +1,20 @@
+.root {
+  flex: none;
+}
+
+.root .track.track {
+  --switch-bg: var(--line-strong);
+}
+
+.root input:checked + .track.track {
+  --switch-bg: var(--primary);
+}
+
+.root input:disabled + .track.track {
+  --switch-bg: var(--line);
+}
+
+.thumb {
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(17, 20, 24, 0.3);
+}

@@ -1,0 +1,110 @@
+@use "@/styles/variables" as *;
+
+// 환자 로그인과 구분: surface-sunken 배경 + "원무과 관리자" 검정 알약
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $space-5;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: $space-8 $space-4;
+  background: $surface-sunken;
+
+  @include mobile {
+    justify-content: flex-start;
+    align-items: stretch;
+  }
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+}
+
+.who b {
+  display: block;
+  font-size: 20px;
+  line-height: 26px;
+}
+
+.mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: $radius-md;
+  background: $primary;
+  color: $on-primary;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.role {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 2px 10px;
+  border-radius: $radius-pill;
+  background: $ink;
+  color: $surface-raised;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+}
+
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  box-sizing: border-box;
+  width: 440px;
+  max-width: 100%;
+  padding: $space-6;
+  border: 1px solid $line;
+  border-radius: $radius-lg;
+  background: $surface-raised;
+  box-shadow: $shadow-card;
+
+  @include mobile {
+    width: auto;
+    padding: $space-5;
+  }
+}
+
+.box h1 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+}
+
+.sub {
+  margin: $space-1 0 0;
+  color: $ink-muted;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.fine {
+  margin: 0;
+  color: $ink-muted;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.patient {
+  color: $ink-muted;
+  font-size: 14px;
+  text-align: center;
+  text-decoration: underline;
+}

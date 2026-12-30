@@ -1,0 +1,87 @@
+@use "@/styles/variables" as *;
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: $space-3;
+
+  @include mobile-narrow {
+    grid-template-columns: 1fr 1fr;
+    gap: $space-2;
+  }
+}
+
+.four {
+  grid-template-columns: repeat(4, 1fr);
+
+  @include mobile {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  padding: $space-4 $space-5;
+  border: 1px solid $line;
+  border-radius: $radius-lg;
+  background: $surface-raised;
+  box-shadow: $shadow-card;
+
+  @include mobile-narrow {
+    padding: $space-3 $space-4;
+  }
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: $ink-muted;
+}
+
+.label::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: $line-strong;
+}
+
+.noshow .label::before {
+  background: $danger;
+}
+
+.pending .label::before {
+  background: $warning;
+}
+
+.done .label::before {
+  background: $success;
+}
+
+.confirmed .label::before {
+  background: $info;
+}
+
+.value {
+  font-size: 36px;
+  line-height: 40px;
+  font-weight: 700;
+
+  @include mobile-narrow {
+    font-size: 28px;
+    line-height: 34px;
+  }
+}
+
+.value small {
+  margin-left: 2px;
+  font-size: 16px;
+  font-weight: 500;
+  color: $ink-muted;
+}

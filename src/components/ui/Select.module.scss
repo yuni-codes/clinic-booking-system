@@ -1,0 +1,12 @@
+// .select / .compact 는 Select.tsx 에서 classNames.input 으로 select 요소에 직접 붙는다.
+.select {
+  appearance: none;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+// 칩 모양 (모바일 필터 줄)
+.compact {
+  min-width: 104px;
+  border-radius: var(--radius-pill);
+}

@@ -39,6 +39,9 @@ export const CANCEL_DEADLINE = { daysBefore: 1, time: "18:00" } as const;
 /** 예약 가능 최소 리드타임(분) (Q15 제안값) */
 export const MIN_LEAD_MINUTES = 30;
 
+/** 오후 휴진이 시작되는 시각. 이 시각 이전 슬롯은 오전 휴진, 이후는 오후 휴진에 걸린다. */
+export const CLOSURE_PM_START = "13:00";
+
 /** 예약 가능 일수 (시안: 앞으로 2주) */
 export const BOOKING_WINDOW_DAYS = 14;
 
@@ -56,3 +59,39 @@ export const SENSITIVE_CONSENT = {
   purpose: "진료 전 의료진 확인",
   retention: "진료일부터 1년간 보관 후 파기",
 } as const;
+
+// =====================================================================
+// 관리자(원무과) 화면 개발용 설정
+// =====================================================================
+
+/**
+ * !!! 화면 개발용 관리자 계정 !!!
+ * 실제 인증이 아니다. 백엔드 연동 시 src/lib/api/admin/auth.ts 와 함께 삭제한다.
+ * 모든 계정이 같은 비밀번호를 쓴다. 최유진(yj.choi)은 비활성 계정이라 로그인할 수 없다.
+ */
+export const MOCK_ADMIN_PASSWORD = "carebook-admin1!";
+
+export const MOCK_ADMINS = [
+  { id: "staff-1", loginId: "hn.kim", name: "김하늘", role: "staff", isActive: true, lastLoginHoursAgo: 2 },
+  { id: "staff-2", loginId: "sm.lee", name: "이수민", role: "staff", isActive: true, lastLoginHoursAgo: 3 },
+  { id: "staff-3", loginId: "jw.park", name: "박지원", role: "system_admin", isActive: true, lastLoginHoursAgo: 40 },
+  { id: "staff-4", loginId: "yj.choi", name: "최유진", role: "staff", isActive: false, lastLoginHoursAgo: 600 },
+] as const;
+
+/** 로그인 실패 허용 횟수와 잠금 시간 (ScreenAdminLogin: 5번 틀리면 10분 잠금) */
+export const ADMIN_LOGIN_MAX_FAILS = 5;
+export const ADMIN_LOCK_MINUTES = 10;
+
+// --- 임시 정책 (사용자 미답변. 확정되면 setting 테이블 값으로 대체) ---
+/** 노쇼 후보: 예약 시각 + N분이 지나도 접수되지 않은 예약 (Q7 임시값). 화면 필터는 15·30·60분 */
+export const NOSHOW_CANDIDATE_MINUTES = 30;
+/** 노쇼 누적 N회가 되면 온라인 예약 제한 안내를 보인다 (실제 차단은 백엔드 단계) */
+export const NOSHOW_BLOCK_COUNT = 3;
+/** 현장 접수 예상 대기 시간 계산용: 대기 1명당 분 */
+export const WALKIN_MINUTES_PER_PERSON = 10;
+/** 관리자 취소는 환자 취소 마감(CANCEL_DEADLINE)과 무관하게 가능하고 사유가 필수다. */
+export const ADMIN_CANCEL_IGNORES_DEADLINE = true;
+/** 사유 최소 글자 수 (취소 · 예약 변경 · 상태 정정) */
+export const ADMIN_REASON_MIN_LENGTH = 2;
+/** 예약 관리 목록 한 페이지 건수 */
+export const ADMIN_PAGE_SIZE = 12;

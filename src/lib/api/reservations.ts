@@ -6,6 +6,7 @@ import { addDays, formatDate, seoulDateKey, seoulTime, seoulWallToIso } from "..
 import { doctorFullName } from "../doctor";
 import { CANCEL_DEADLINE, MOCK_RACE_TIME } from "../mock/config";
 import { DEPARTMENTS, DOCTORS, HOSPITAL } from "../mock/data";
+import { GUEST_ACTOR, PATIENT_ACTOR, recordEvent } from "../mock/events";
 import { parseSlotId } from "../mock/schedule";
 import { ensureSeeded, newId, nextReservationNo, store } from "../mock/store";
 import {
@@ -128,7 +129,12 @@ export async function createReservation(
 
   let patient = patientsOf(actor).find((p) => p.name === name);
   if (!patient) {
-    patient = { id: newId("patient"), name, phone: actor.phone };
+    patient = {
+      id: newId("patient"),
+      name,
+      phone: actor.phone,
+      memberKind: actor.kind === "member" ? "member" : "guest",
+    };
     store.patients.push(patient);
   }
   const reservation: Reservation = {
@@ -147,6 +153,12 @@ export async function createReservation(
   };
   store.reservations.push(reservation);
   store.intakes.set(reservation.id, input.intake);
+  recordEvent({
+    reservation,
+    type: "created",
+    fromStatus: null,
+    actor: actor.kind === "member" ? PATIENT_ACTOR : GUEST_ACTOR,
+  });
   return ok(toView(reservation, now));
 }
 
@@ -201,10 +213,17 @@ export async function cancelReservation(
       `취소 마감이 지났습니다. ${HOSPITAL.phone}로 전화해 주세요.`,
     );
   }
+  const before = r.status;
   r.status = "cancelled";
   r.cancelledAt = now.toISOString();
   r.cancelledByRole = actor.kind === "member" ? "patient" : "guest";
   r.version += 1;
+  recordEvent({
+    reservation: r,
+    type: "cancelled",
+    fromStatus: before,
+    actor: actor.kind === "member" ? PATIENT_ACTOR : GUEST_ACTOR,
+  });
   return ok(toView(r, now));
 }
 

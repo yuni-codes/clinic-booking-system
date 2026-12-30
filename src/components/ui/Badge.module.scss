@@ -1,9 +1,11 @@
 // Mantine Badge 의 배경·글자를 케어북 상태 토큰으로 덮어쓴다(.root.xxx 로 명시도를 높임).
+@use "@/styles/variables" as *;
+
 .root.root {
-  height: 24px;
+  height: $badge-height;
   padding: 0 10px 0 8px;
-  font-size: 12px;
-  line-height: 16px;
+  font-size: $badge-size;
+  line-height: 18px;
   font-weight: 600;
   text-transform: none;
   letter-spacing: 0;
@@ -14,8 +16,8 @@
 
 .dot {
   display: block;
-  width: 6px;
-  height: 6px;
+  width: $badge-dot;
+  height: $badge-dot;
   border-radius: 50%;
   background: currentColor;
 }
